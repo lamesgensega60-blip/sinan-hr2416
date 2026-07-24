@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>የሰራተኞች የአመት ፈቃድ መረጃ ያዣ ፎርም </title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Ethiopic:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0e1a;--surface:#111827;--surface2:#1a2236;--border:#1e2d45;
+  --accent:#10b981;--accent2:#3b82f6;--danger:#ef4444;--warn:#f59e0b;
+  --purple:#8b5cf6;--text:#e2e8f0;--muted:#64748b;--radius:10px;
+}
+body{font-family:'Noto Serif Ethiopic',serif;background:var(--bg);color:var(--text);min-height:100vh}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+/* LOGIN */
+#loginPage{display:flex;align-items:center;justify-content:center;min-height:100vh;
+  background:radial-gradient(ellipse at 30% 20%,#173829 0%,#12281f 65%)}
+.login-box{background:#faf5e8;border:1px solid #e6dcc3;border-top:4px solid #c99a3a;border-radius:16px;
+  padding:44px 36px;width:360px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.login-box .logo{width:64px;height:64px;border-radius:50%;background:#12281f;border:3px solid #c99a3a;
+  display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:26px;color:#e2b95c}
+.login-box h1{color:#12281f;font-size:16px;margin-bottom:8px;font-weight:700;line-height:1.5}
+.login-box h2{color:#8a8370;font-size:12px;line-height:1.7;margin-bottom:28px;font-weight:400}
+.lf{text-align:left;margin-bottom:14px}
+.lf label{display:block;font-size:12px;color:#12281f;font-weight:600;margin-bottom:5px}
+.lf input{width:100%;background:#fff;border:1px solid #e6dcc3;border-radius:10px;
+  padding:10px 12px;color:#2c2a22;font-family:inherit;font-size:13px;outline:none;transition:.2s}
+.lf input:focus{border-color:#c99a3a;box-shadow:0 0 0 3px rgba(201,154,58,.15)}
+.lerr{color:#b3462c;font-size:12px;margin-bottom:10px;min-height:18px}
+.lhint{font-size:11px;color:#8a8370;margin-top:14px}
+
+/* APP SHELL */
+#appPage{display:none;min-height:100vh}
+#appPage.show{display:flex}
+
+/* SIDEBAR */
+.sidebar{width:250px;flex-shrink:0;background:#070b14;border-right:1px solid var(--border);
+  display:flex;flex-direction:column;padding:22px 14px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.sidebar-brand{text-align:center;padding-bottom:18px;margin-bottom:10px;border-bottom:1px solid var(--border)}
+.sidebar-logo{width:50px;height:50px;border-radius:50%;background:var(--surface);border:2px solid var(--accent2);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:20px;color:var(--accent2)}
+.sidebar-title{color:var(--accent2);font-size:12.5px;font-weight:700;line-height:1.5}
+.sidebar-subtitle{color:var(--muted);font-size:9.5px;letter-spacing:1.2px;margin-top:6px;font-family:'IBM Plex Mono',monospace}
+.sidebar-section-label{color:var(--muted);font-size:10.5px;padding:14px 10px 6px;
+  text-transform:uppercase;letter-spacing:.6px;font-weight:600}
+.nav-tabs{display:flex;flex-direction:column;gap:2px}
+.nav-tab{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;border:none;
+  background:transparent;color:var(--muted);cursor:pointer;font-family:inherit;font-size:13px;
+  text-align:left;width:100%;transition:.15s}
+.nav-tab:hover{background:var(--surface2);color:var(--text)}
+.nav-tab.active{background:var(--accent2);color:#fff;font-weight:700}
+.sidebar-bottom{margin-top:auto;padding-top:14px;border-top:1px solid var(--border)}
+.nav-right{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.badge-user{background:var(--surface2);border:1px solid var(--border);
+  padding:8px 12px;border-radius:8px;font-size:11px;color:var(--muted);text-align:center}
+.btn-logout{padding:8px 13px;border-radius:8px;border:1px solid var(--danger);
+  background:transparent;color:var(--danger);cursor:pointer;font-size:12px;font-family:inherit;transition:.15s}
+.btn-logout:hover{background:var(--danger);color:#fff}
+
+/* MAIN */
+.main-area{flex:1;min-width:0;display:flex;flex-direction:column}
+.main{flex:1;padding:20px;max-width:1400px;margin:0 auto;width:100%}
+
+/* PAGE HEADER */
+.page-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;
+  flex-wrap:wrap;margin-bottom:16px}
+.page-header h2{font-size:15px;color:var(--accent2);font-weight:700;margin-bottom:4px}
+.page-header p{font-size:12px;color:var(--muted)}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:18px}
+.card-title{font-size:14px;font-weight:700;color:var(--accent2);margin-bottom:14px}
+
+/* BUTTONS */
+.btn{padding:8px 18px;border-radius:var(--radius);border:none;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;transition:.15s}
+.btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{background:#059669}
+.btn-secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}.btn-secondary:hover{background:#1e2d45}
+.btn-danger{background:var(--danger);color:#fff}.btn-danger:hover{background:#dc2626}
+.btn-info{background:var(--accent2);color:#fff}.btn-info:hover{background:#2563eb}
+.btn-warn{background:var(--warn);color:#000}.btn-warn:hover{background:#d97706}
+.btn-purple{background:var(--purple);color:#fff}.btn-purple:hover{background:#7c3aed}
+.btn-sm{padding:5px 11px;font-size:12px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+
+/* FORM */
+.form-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:13px}
+.fg{display:flex;flex-direction:column;gap:5px}
+.fg label{font-size:12px;color:var(--muted)}
+.fg input,.fg select,.fg textarea{background:#060a12;border:1px solid var(--border);border-radius:var(--radius);
+  padding:8px 10px;color:var(--text);font-family:inherit;font-size:13px;outline:none;transition:.2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--accent2)}
+.fg select option{background:#0b0f1a}
+.fg input[readonly]{color:var(--accent);font-weight:700;background:#060a12}
+.span2{grid-column:span 2}
+.span3{grid-column:span 3}
+
+/* TABLE */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{background:#060a12;color:var(--muted);font-weight:600;padding:8px 10px;
+  text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid #151e30;vertical-align:middle}
+tr:hover td{background:var(--surface2)}
+.chip{display:inline-block;padding:2px 9px;border-radius:12px;font-size:11px;font-weight:700}
+.chip-ok{background:#052e16;color:#4ade80}
+.chip-warn{background:#2d1f00;color:#fbbf24}
+.chip-danger{background:#2d0909;color:#f87171}
+.chip-blue{background:#0c1e4a;color:#60a5fa}
+.chip-purple{background:#1e0a4a;color:#c4b5fd}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:18px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;text-align:center}
+.stat-num{font-size:28px;font-weight:700;font-family:'IBM Plex Mono',monospace}
+.stat-lbl{font-size:11px;color:var(--muted);margin-top:4px}
+
+/* BAR */
+.bar-wrap{margin-bottom:10px}
+.bar-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}
+.bar-bg{background:#1e2d45;border-radius:4px;height:9px}
+.bar-fill{height:9px;border-radius:4px;transition:width .5s}
+
+/* SEARCH */
+.search-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.search-bar input,.search-bar select{background:#060a12;border:1px solid var(--border);
+  border-radius:var(--radius);padding:8px 11px;color:var(--text);font-family:inherit;font-size:12px;outline:none}
+.search-bar input{flex:1;min-width:180px}
+.search-bar input:focus,.search-bar select:focus{border-color:var(--accent2)}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:200;
+  display:none;align-items:center;justify-content:center;padding:20px}
+.modal-bg.show{display:flex}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  width:100%;max-width:500px;padding:24px;max-height:90vh;overflow-y:auto}
+.modal-title{font-size:15px;font-weight:700;margin-bottom:14px;color:var(--accent2)}
+
+/* LEAVE BADGE */
+.leave-low{color:#f87171;font-weight:700}
+.leave-mid{color:#fbbf24;font-weight:700}
+.leave-ok{color:#4ade80;font-weight:700}
+
+/* PAGES */
+.page{display:none}.page.active{display:block}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.sidebar{position:fixed;left:0;top:0;z-index:100;transform:translateX(-100%);transition:.2s}
+  .sidebar.open{transform:translateX(0)}}
+@media(max-width:640px){.two-col{grid-template-columns:1fr}.span2,.span3{grid-column:span 1}}
+.flex-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.muted{color:var(--muted)}
+.section-sep{border:none;border-top:1px solid var(--border);margin:16px 0}
+
+/* PRINT */
+@media print{
+  .no-print{display:none!important}
+  body{background:#fff;color:#000}
+  th,td{color:#000;border-color:#ccc}
+  th{background:#eee!important}
+  .sidebar{display:none}
+  .card{border:1px solid #ccc;box-shadow:none}
+  .chip{border:1px solid #999}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage">
+  <div class="login-box">
+    <div class="logo">🏛</div>
+    <h1>የስናን ወረዳ የሰራተኞች የአመት ፈቃድ መረጃ ያዣ ፎርም</h1>
+    <h2>እባክዎ ይግቡ</h2>
+    <div class="lf"><label>የተጠቃሚ ስም</label>
+      <input id="lu" placeholder="ስም ያስገቡ" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+    <div class="lf"><label>የመግቢያ ፓስወርድ</label>
+      <input id="lp" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+    <div class="lerr" id="lerr"></div>
+    <button class="btn btn-primary" style="width:100%" onclick="doLogin()">ግባ</button>
+    <div class="lhint">የመጀመሪያ መግቢያ ፓስወርድ:- admin / admin123 &nbsp;|&nbsp; user1 / user123</div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="appPage">
+  <aside class="sidebar no-print">
+    <div class="sidebar-brand">
+      <div class="sidebar-logo">🏛</div>
+      <div class="sidebar-title">የአስተዳደር ፎል<br/>ላይዘን ኡፊሰር<br/>አስተዳደር</div>
+      <div class="sidebar-subtitle">HR LEAVE SYSTEM</div>
+    </div>
+
+    <div class="sidebar-section-label">ቀና ማዉዳ</div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-page="dashboard" onclick="showPage('dashboard')">◆ ዳሽቦርድ</button>
+      <button class="nav-tab" data-page="staff" onclick="showPage('staff')">☰ የሰራተኞች ዝርዝር</button>
+      <button class="nav-tab" data-page="leave" onclick="showPage('leave')">✎ ፈቃድ አመዝገብ</button>
+    </div>
+
+    <div class="sidebar-section-label">ሪፖርት</div>
+    <div class="nav-tabs">
+      <button class="nav-tab" data-page="reports" onclick="showPage('reports');setRptType('dept')">▤ ሪፖርት በጽ/ቤት</button>
+      <button class="nav-tab" data-page="reports" onclick="showPage('reports');setRptType('person')">▦ ሪፖርት በግለሰብ</button>
+    </div>
+
+    <div class="sidebar-section-label">ስርዓት</div>
+    <div class="nav-tabs">
+      <button class="nav-tab" id="addTab" data-page="add" onclick="showPage('add')">＋ ሰራተኛ አስጨምር</button>
+      <button class="nav-tab" id="adminTab" data-page="accounts" style="display:none" onclick="showPage('accounts')">⚙ ማስተካከያ</button>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="nav-right">
+        <span class="badge-user" id="userBadge"></span>
+        <button class="btn-logout" onclick="doLogout()">ውጣ</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-area">
+  <div class="main">
+
+    <!-- DASHBOARD -->
+    <div class="page active" id="pg-dashboard">
+      <div class="page-header">
+        <div>
+          <h2>ዳሽቦርድ</h2>
+          <p>አጠቃላይ የስራተኞችና የፈቃድ ሁኔታ ማጠቃለያ</p>
+        </div>
+        <button class="btn btn-primary" onclick="showPage('add')">+ አዲስ ሰራተኛ ጨምር</button>
+      </div>
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title">🏢 በጽ/ቤት የሰራተኛ ብዛት</div>
+          <div id="deptStats"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">📅 የፈቃድ አጠቃቀም</div>
+          <div id="leaveStats"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">⚠ ትንሽ ፈቃድ የቀራቸው ሰራተኞች</div>
+        <div id="lowLeaveList"></div>
+      </div>
+    </div>
+
+    <!-- ADD / EDIT -->
+    <div class="page" id="pg-add">
+      <div class="page-header">
+        <div>
+          <h2>ሰራተኛ አስጨምር</h2>
+          <p>አዲስ ሰራተኛ ይመዝግቡ ወይም ነባር ይቀይሩ</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title" id="formTitle">➕ አዲስ ሰራተኛ ምዝገባ</div>
+        <div class="form-grid">
+          <div class="fg">
+            <label>የጡሪታ ቁጥር *</label>
+            <input id="fPension" placeholder="ለምሳሌ: 0012345"/>
+          </div>
+          <div class="fg">
+            <label>ሙሉ ስም *</label>
+            <input id="fName" placeholder="ሙሉ ስም"/>
+          </div>
+          <div class="fg">
+            <label>ጾታ *</label>
+            <select id="fGender">
+              <option value="">ይምረጡ</option>
+              <option>ወንድ</option><option>ሴት</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>የሚሰራበት ተቋም *</label>
+            <select id="fDept">
+              <option value="">ይምረጡ</option>
+              <option>አስተዳደር ጽ/ቤት</option>
+              <option>ፕላንና ልማት ጽ/ቤት</option>
+              <option>ም/ቤት ጽ/ቤት</option>
+              <option>አስተዳደር ፀጥታ ጽ/ቤት</option>
+              <option>ሴቶች ህጻናት ጽ/ቤት</option>
+              <option>መንገድ ትራንስፖርት ጽ/ቤት</option>
+              <option>ሌላ</option>
+            </select>
+          </div>
+          <div class="fg" id="deptOtherWrap" style="display:none">
+            <label>ሌላ ተቋም ይጥቀሱ</label>
+            <input id="fDeptOther" placeholder="ተቋም ስም"/>
+          </div>
+          <div class="fg">
+            <label>የተቀጠረበት ዘመን *</label>
+            <input id="fHireYear" placeholder="ለምሳሌ: 2010" maxlength="4"/>
+          </div>
+          <div class="fg">
+            <label>የሥራ ዓይነት</label>
+            <select id="fJobType">
+              <option>ቋሚ</option><option>ጊዜያዊ</option><option>ኮንትራት</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>ስልክ ቁጥር</label>
+            <input id="fPhone" placeholder="09xxxxxxxx"/>
+          </div>
+
+          <hr class="span3" style="border:none;border-top:1px solid var(--border)"/>
+
+          <!-- ፈቃድ ክፍል -->
+          <div class="fg span3" style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:14px">
+            <label style="font-size:13px;font-weight:700;color:var(--purple);margin-bottom:10px;display:block">📅 የፈቃድ መረጃ</label>
+            <div class="form-grid" style="margin-top:8px">
+              <div class="fg">
+                <label>የዞረ ፈቃድ ዓይነት</label>
+                <select id="fCarryType">
+                  <option value="">የዞረ ፈቃድ የለም</option>
+                  <option value="2018">ከ2018 ዓ.ም የዞረ ፈቃድ</option>
+                  <option value="2019">ከ2019 ዓ.ም የዞረ ፈቃድ</option>
+                  <option value="2020">ከ2020 ዓ.ም የዞረ ፈቃድ</option>
+                  <option value="2021">ከ2021 ዓ.ም የዞረ ፈቃድ</option>
+                </select>
+              </div>
+              <div class="fg">
+                <label>የዞረ ፈቃድ ቀናት</label>
+                <input type="number" id="fCarryDays" placeholder="0" min="0" oninput="calcLeave()"/>
+              </div>
+              <div class="fg">
+                <label>የዓመት ፈቃድ (ዓመታዊ)</label>
+                <input type="number" id="fAnnualLeave" placeholder="20" min="0" oninput="calcLeave()"/>
+              </div>
+              <div class="fg">
+                <label>ጠቅላላ ፈቃድ ድምር</label>
+                <input type="number" id="fTotalLeave" readonly placeholder="ራሱ ይሰላል"/>
+              </div>
+              <div class="fg">
+                <label>የተጠቀመው ፈቃድ</label>
+                <input type="number" id="fUsedLeave" placeholder="0" min="0" oninput="calcLeave()"/>
+              </div>
+              <div class="fg">
+                <label>የቀረው ፈቃድ</label>
+                <input type="number" id="fRemainingLeave" readonly placeholder="ራሱ ይሰላል"/>
+              </div>
+              <div class="fg">
+                <label>ወሊድ ፈቃድ (ቀናት)</label>
+                <input type="number" id="fMaternity" placeholder="0" min="0"/>
+              </div>
+              <div class="fg">
+                <label>የህመም ፈቃድ (ቀናት)</label>
+                <input type="number" id="fSick" placeholder="0" min="0"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="fg span2">
+            <label>ማስታወሻ</label>
+            <textarea id="fNote" rows="2" placeholder="ማስታወሻ ካለ..."></textarea>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="saveStaff()">💾 ምዝገባ</button>
+          <button class="btn btn-secondary" onclick="cancelEdit()">ተወው</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAFF LIST -->
+    <div class="page" id="pg-staff">
+      <div class="page-header">
+        <div>
+          <h2>የሰራተኞች ዝርዝር</h2>
+          <p>የተመዘገቡ ሰራተኞችን ይመልከቱ፣ ያርትዑ ወይም ይፈልጉ</p>
+        </div>
+      </div>
+      <div class="card no-print">
+        <div class="card-title">🔍 ፈልግ</div>
+        <div class="search-bar">
+          <input id="searchQ" placeholder="በስም ወይም የጡሪታ ቁጥር ፈልግ..." oninput="renderStaff()"/>
+          <select id="filterDept" onchange="renderStaff()">
+            <option value="">ሁሉም ጽ/ቤቶች</option>
+            <option>አስተዳደር ጽ/ቤት</option>
+            <option>ፕላንና ልማት ጽ/ቤት</option>
+            <option>ም/ቤት ጽ/ቤት</option>
+            <option>አስተዳደር ፀጥታ ጽ/ቤት</option>
+            <option>ሴቶች ህጻናት ጽ/ቤት</option>
+            <option>መንገድ ትራንስፖርት ጽ/ቤት</option>
+            <option>ሌላ</option>
+          </select>
+          <select id="filterJob" onchange="renderStaff()">
+            <option value="">ሁሉም ዓይነት</option>
+            <option>ቋሚ</option><option>ጊዜያዊ</option><option>ኮንትራት</option>
+          </select>
+        </div>
+        <div class="flex-row">
+          <button class="btn btn-secondary btn-sm" onclick="window.print()">🖨 አትም</button>
+          <button class="btn btn-warn btn-sm" onclick="exportCSV()">⬇ CSV</button>
+          <span class="muted" style="font-size:12px" id="staffCount"></span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ተ.ቁ</th><th>ሙሉ ስም</th><th>ጾታ</th><th>ጽ/ቤት</th>
+                <th>የተቀጠረበት</th><th>ዓይነት</th><th>ጠቅ.ፈቃድ</th>
+                <th>የተጠቀመ</th><th>የቀረ</th><th>ወሊድ</th><th>ህመም</th>
+                <th class="no-print">ተግባር</th>
+              </tr>
+            </thead>
+            <tbody id="staffBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEAVE MANAGEMENT -->
+    <div class="page" id="pg-leave">
+      <div class="page-header">
+        <div>
+          <h2>ፈቃድ አመዝገብ</h2>
+          <p>ፈቃድ ጨምር ወይም ቀንስ እና ታሪክ ይመልከቱ</p>
+        </div>
+      </div>
+      <div class="card no-print">
+        <div class="card-title">📅 ፈቃድ አስተዳደር — ፈቃድ ጨምር/ቀንስ</div>
+        <div class="form-grid">
+          <div class="fg">
+            <label>ሰራተኛ ምረጥ *</label>
+            <select id="leaveStaffId" onchange="loadLeaveInfo()">
+              <option value="">— ሰራተኛ ምረጥ —</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>ፈቃድ ዓይነት *</label>
+            <select id="leaveType">
+              <option value="annual">የዓመት ፈቃድ</option>
+              <option value="maternity">ወሊድ ፈቃድ</option>
+              <option value="sick">የህመም ፈቃድ</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>ዕርምጃ *</label>
+            <select id="leaveAction">
+              <option value="use">ፈቃድ ተጠቀመ (ቀንስ)</option>
+              <option value="restore">ፈቃድ መለስ (ጨምር)</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>የቀናት ብዛት *</label>
+            <input type="number" id="leaveDays" placeholder="ቀናት" min="1"/>
+          </div>
+          <div class="fg">
+            <label>ምክንያት</label>
+            <input id="leaveReason" placeholder="ምክንያት..."/>
+          </div>
+        </div>
+        <div id="leaveInfoBox" style="display:none;margin-top:12px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:12px;font-size:13px"></div>
+        <div class="btn-row" id="leaveApplyRow">
+          <button class="btn btn-primary" onclick="applyLeave()">✅ አስፈጽም</button>
+          <button class="btn btn-secondary" onclick="clearLeaveForm()">ጽዳ</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">📋 የፈቃድ ታሪክ</div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>ቀን</th><th>ሰራተኛ</th><th>ፈቃድ ዓይነት</th><th>ዕርምጃ</th><th>ቀናት</th><th>ምክንያት</th></tr>
+            </thead>
+            <tbody id="leaveLogBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- REPORTS -->
+    <div class="page" id="pg-reports">
+      <div class="page-header">
+        <div>
+          <h2>ሪፖርት</h2>
+          <p>በጽ/ቤት ወይም በግለሰብ ደረጃ ዝርዝር ሪፖርት ይዉጡ</p>
+        </div>
+      </div>
+      <div class="card no-print">
+        <div class="card-title">📈 ሪፖርት ዓይነት ምረጥ</div>
+        <div class="flex-row" style="margin-bottom:12px">
+          <button class="btn btn-info btn-sm" id="rBtnDept" onclick="setRptType('dept')">🏢 በጽ/ቤት</button>
+          <button class="btn btn-secondary btn-sm" id="rBtnPerson" onclick="setRptType('person')">👤 በግለሰብ</button>
+        </div>
+        <div class="flex-row">
+          <div class="fg" style="min-width:200px">
+            <label style="font-size:12px;color:var(--muted)">ጽ/ቤት ምረጥ (በጽ/ቤት ሪፖርት)</label>
+            <select id="rptDeptFilter" onchange="renderReports()" style="background:#060a12;border:1px solid var(--border);border-radius:8px;padding:7px 10px;color:var(--text);font-family:inherit;font-size:12px">
+              <option value="">ሁሉም ጽ/ቤቶች</option>
+              <option>አስተዳደር ጽ/ቤት</option>
+              <option>ፕላንና ልማት ጽ/ቤት</option>
+              <option>ም/ቤት ጽ/ቤት</option>
+              <option>አስተዳደር ፀጥታ ጽ/ቤት</option>
+              <option>ሴቶች ህጻናት ጽ/ቤት</option>
+              <option>መንገድ ትራንስፖርት ጽ/ቤት</option>
+            </select>
+          </div>
+          <div class="fg" style="min-width:200px">
+            <label style="font-size:12px;color:var(--muted)">ሰራተኛ ምረጥ (በግለሰብ ሪፖርት)</label>
+            <select id="rptPersonFilter" onchange="renderReports()" style="background:#060a12;border:1px solid var(--border);border-radius:8px;padding:7px 10px;color:var(--text);font-family:inherit;font-size:12px">
+              <option value="">— ሰራተኛ ምረጥ —</option>
+            </select>
+          </div>
+          <div style="align-self:flex-end;display:flex;gap:8px">
+            <button class="btn btn-secondary btn-sm" onclick="window.print()">🖨 አትም</button>
+            <button class="btn btn-warn btn-sm" onclick="exportRptCSV()">⬇ CSV</button>
+          </div>
+        </div>
+      </div>
+      <div id="rptContent"></div>
+    </div>
+
+    <!-- ACCOUNTS -->
+    <div class="page" id="pg-accounts">
+      <div class="page-header">
+        <div>
+          <h2>ማስተካከያ</h2>
+          <p>የስርዓት ተጠቃሚ አካዉንቶችን ያስተዳድሩ</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">➕ አዲስ አካዉንት</div>
+        <div class="form-grid">
+          <div class="fg"><label>ሙሉ ስም</label><input id="accName"/></div>
+          <div class="fg"><label>Username</label><input id="accUser"/></div>
+          <div class="fg"><label>ፓስወርድ</label><input type="password" id="accPass"/></div>
+          <div class="fg"><label>ሚና</label>
+            <select id="accRole"><option value="user">ባለሙያ</option><option value="admin">አስተዳዳሪ</option></select>
+          </div>
+        </div>
+        <div id="accErr" style="color:var(--danger);font-size:12px;margin-top:8px"></div>
+        <div class="btn-row"><button class="btn btn-primary" onclick="addAccount()">አስጨምር</button></div>
+      </div>
+      <div class="card">
+        <div class="card-title">👤 ሁሉም አካዉንቶች</div>
+        <div class="tbl-wrap">
+          <table><thead><tr><th>ሙሉ ስም</th><th>Username</th><th>ሚና</th><th>ተግባር</th></tr></thead>
+          <tbody id="accBody"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  </div>
+</div>
+
+<!-- DELETE MODAL -->
+<div class="modal-bg" id="delModal">
+  <div class="modal" style="max-width:380px;text-align:center">
+    <div class="modal-title" style="color:var(--danger)">⚠ ሰራተኛ ሰርዝ</div>
+    <p style="font-size:13px;margin-bottom:18px">ይህን ሰራተኛ መሰረዝ ይፈልጋሉ?</p>
+    <div class="btn-row" style="justify-content:center">
+      <button class="btn btn-danger" onclick="confirmDelete()">አዎ፣ ሰርዝ</button>
+      <button class="btn btn-secondary" onclick="closeModal()">ተወው</button>
+    </div>
+  </div>
+</div>
+
+<!-- API CONFIG -->
+<script>
+// 🔧 Render ላይ ካሰማራችሁ በኋላ የሚያገኙትን URL እዚህ ይለጥፉ (ለምሳሌ https://sinan-hr-backend.onrender.com)
+const API_BASE = "https://YOUR-BACKEND.onrender.com";
+</script>
+
+<script>
+// ══════════════════════════════════════════
+//  DATA
+// ══════════════════════════════════════════
+let accounts=[];
+let staff=[];
+let leaveLog=[];
+let currentUser=null;
+let editId=null;
+let deleteId=null;
+let rptType='dept';
+let accountsLoaded=false;
+let firestoreFailed=false;
+
+// ══════════════════════════════════════════
+//  API SYNC (Render backend + Neon Postgres)
+// ══════════════════════════════════════════
+async function apiGet(path){
+  const r=await fetch(API_BASE+path);
+  if(!r.ok)throw new Error('GET '+path+' failed: '+r.status);
+  return r.json();
+}
+async function apiSend(path,method,body){
+  const r=await fetch(API_BASE+path,{
+    method,
+    headers:{'Content-Type':'application/json'},
+    body:body?JSON.stringify(body):undefined
+  });
+  if(!r.ok){
+    const err=await r.json().catch(()=>({error:'unknown error'}));
+    throw new Error(err.error||('HTTP '+r.status));
+  }
+  return r.json();
+}
+
+async function refreshAccounts(){
+  accounts=await apiGet('/api/accounts');
+  accountsLoaded=true;
+  if(currentUser&&el('pg-accounts').classList.contains('active'))renderAccounts();
+}
+async function refreshStaff(){
+  staff=await apiGet('/api/staff');
+  if(!currentUser)return;
+  renderDashboard();
+  if(el('pg-staff').classList.contains('active'))renderStaff();
+  if(el('pg-leave').classList.contains('active')){
+    const prev=v('leaveStaffId');
+    populateLeaveSelect();
+    if(prev){el('leaveStaffId').value=prev;loadLeaveInfo();}
+  }
+  if(el('pg-reports').classList.contains('active')){populateRptPersonSelect();renderReports();}
+}
+async function refreshLeaveLog(){
+  leaveLog=await apiGet('/api/leave');
+  if(!currentUser)return;
+  if(el('pg-leave').classList.contains('active'))renderLeaveLog();
+  if(el('pg-reports').classList.contains('active'))renderReports();
+}
+async function refreshAll(){
+  await Promise.all([refreshAccounts(),refreshStaff(),refreshLeaveLog()]);
+}
+
+// የመጀመሪያ ጭነት
+refreshAll().catch(err=>{
+  console.error('API init failed:',err);
+  firestoreFailed=true;
+});
+
+// ገጹ ክፍት እያለ በየ5 ሰከንድ ውሂብ ያድሳል (ለሌሎች ተጠቃሚዎች ለውጦች)
+setInterval(()=>{
+  refreshAll().catch(err=>console.error('poll failed:',err));
+},5000);
+
+// ══════════════════════════════════════════
+//  HELPERS
+// ══════════════════════════════════════════
+const el=id=>document.getElementById(id);
+const v=id=>el(id).value.trim();
+const genId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const esc=s=>(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const num=id=>parseInt(el(id).value)||0;
+
+function leaveColor(rem,total){
+  if(!total)return '';
+  const pct=rem/total;
+  if(pct<=0.1)return 'leave-low';
+  if(pct<=0.3)return 'leave-mid';
+  return 'leave-ok';
+}
+
+// ══════════════════════════════════════════
+//  AUTH
+// ══════════════════════════════════════════
+async function doLogin(){
+  const u=v('lu'),p=v('lp');
+  if(!u||!p){el('lerr').textContent='ስም እና ፓስወርድ ያስገቡ።';return;}
+  el('lerr').textContent='⏳ በመፈተሽ ላይ...';
+  try{
+    const acc=await apiSend('/api/login','POST',{username:u,password:p});
+    currentUser=acc;
+    el('lerr').textContent='';
+    el('loginPage').style.display='none';
+    el('appPage').classList.add('show');
+    el('userBadge').textContent='👤 '+acc.fullName+' ('+(acc.role==='admin'?'አስተዳዳሪ':'ባለሙያ')+')';
+    el('adminTab').style.display=acc.role==='admin'?'':'none';
+    el('addTab').style.display=acc.role==='admin'?'':'none';
+    await refreshAll();
+    showPage('dashboard');
+  }catch(err){
+    if(err.message==='invalid credentials'){
+      el('lerr').textContent='የተሳሳተ ስም ወይም ፓስወርድ።';
+    }else{
+      el('lerr').textContent='⚠ ከሰርቨሩ ጋር መገናኘት አልተቻለም። (Render backend እየሰራ መሆኑን ያረጋግጡ — ለመጀመሪያ ጊዜ እስከ 60 ሰከንድ ሊወስድ ይችላል)';
+      console.error(err);
+    }
+  }
+}
+function doLogout(){
+  currentUser=null;
+  el('appPage').classList.remove('show');
+  el('loginPage').style.display='flex';
+  el('lu').value='';el('lp').value='';
+}
+
+// ══════════════════════════════════════════
+//  NAVIGATION
+// ══════════════════════════════════════════
+function showPage(pg){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  el('pg-'+pg).classList.add('active');
+  document.querySelectorAll('.nav-tab[data-page="'+pg+'"]').forEach(t=>t.classList.add('active'));
+  if(pg==='dashboard')renderDashboard();
+  if(pg==='staff')renderStaff();
+  if(pg==='leave'){
+    populateLeaveSelect();renderLeaveLog();
+    if(el('leaveApplyRow'))el('leaveApplyRow').style.display=currentUser.role==='admin'?'flex':'none';
+  }
+  if(pg==='reports'){populateRptPersonSelect();renderReports();}
+  if(pg==='accounts')renderAccounts();
+  if(pg==='add'){
+    el('formTitle').textContent=editId?'✏ ሰራተኛ አርትዕ':'➕ አዲስ ሰራተኛ ምዝገባ';
+  }
+}
+
+// ══════════════════════════════════════════
+//  FORM CALC
+// ══════════════════════════════════════════
+function calcLeave(){
+  const carry=num('fCarryDays');
+  const annual=num('fAnnualLeave');
+  const used=num('fUsedLeave');
+  const total=carry+annual;
+  el('fTotalLeave').value=total;
+  el('fRemainingLeave').value=Math.max(0,total-used);
+}
+function toggleDeptOther(){
+  el('deptOtherWrap').style.display=v('fDept')==='ሌላ'?'':'none';
+}
+el('fDept').addEventListener('change',toggleDeptOther);
+
+// ══════════════════════════════════════════
+//  STAFF CRUD
+// ══════════════════════════════════════════
+async function saveStaff(){
+  const pension=v('fPension'),name=v('fName'),gender=v('fGender'),dept=v('fDept'),hire=v('fHireYear');
+  if(!pension||!name||!gender||!dept||!hire){alert('እባክዎ * ምልክት ያላቸውን ሁሉ ይሙሉ።');return;}
+  if(staff.find(s=>s.pension===pension&&s.id!==editId)){alert('ይህ የጡሪታ ቁጥር ቀደም ሲል ተመዝግቧል!');return;}
+  const annual=num('fAnnualLeave')||20;
+  const carry=num('fCarryDays');
+  const used=num('fUsedLeave');
+  const total=carry+annual;
+  const id=editId||genId();
+  const rec={
+    id,
+    pension,
+    name,gender,
+    dept:dept==='ሌላ'?(v('fDeptOther')||'ሌላ'):dept,
+    hireYear:hire,
+    jobType:v('fJobType'),
+    phone:v('fPhone'),
+    carryType:v('fCarryType'),
+    carryDays:carry,
+    annualLeave:annual,
+    totalLeave:total,
+    usedLeave:used,
+    remainingLeave:Math.max(0,total-used),
+    maternity:num('fMaternity'),
+    sick:num('fSick'),
+    note:el('fNote').value.trim(),
+    createdBy:currentUser.username,
+    createdAt:new Date().toLocaleDateString('am-ET'),
+  };
+  try{
+    await apiSend('/api/staff','POST',rec);
+    await refreshStaff();
+  }catch(err){
+    alert(err.message==='pension exists'?'ይህ የጡሪታ ቁጥር ቀደም ሲል ተመዝግቧል!':'ስህተት ተፈጥሯል፣ እንደገና ይሞክሩ።');
+    console.error(err);return;
+  }
+  editId=null;
+  clearForm();
+  showPage('staff');
+}
+
+function clearForm(){
+  ['fPension','fName','fDeptOther','fHireYear','fPhone','fCarryDays','fAnnualLeave',
+   'fUsedLeave','fTotalLeave','fRemainingLeave','fMaternity','fSick','fNote'].forEach(i=>el(i).value='');
+  ['fGender','fDept','fCarryType'].forEach(i=>el(i).value='');
+  el('fJobType').value='ቋሚ';
+  el('deptOtherWrap').style.display='none';
+}
+
+function editStaff(id){
+  const s=staff.find(x=>x.id===id);if(!s)return;
+  editId=id;
+  el('fPension').value=s.pension||'';el('fName').value=s.name;el('fGender').value=s.gender;
+  el('fDept').value=s.dept;el('fHireYear').value=s.hireYear;
+  el('fJobType').value=s.jobType||'ቋሚ';el('fPhone').value=s.phone||'';
+  el('fCarryType').value=s.carryType||'';el('fCarryDays').value=s.carryDays||0;
+  el('fAnnualLeave').value=s.annualLeave||20;el('fUsedLeave').value=s.usedLeave||0;
+  el('fMaternity').value=s.maternity||0;el('fSick').value=s.sick||0;
+  el('fNote').value=s.note||'';
+  calcLeave();
+  showPage('add');
+}
+
+function askDelete(id){deleteId=id;el('delModal').classList.add('show')}
+function closeModal(){el('delModal').classList.remove('show');deleteId=null}
+async function confirmDelete(){
+  try{
+    await apiSend('/api/staff/'+deleteId,'DELETE');
+    await refreshStaff();
+    await refreshLeaveLog();
+  }catch(err){console.error(err);alert('ስህተት ተፈጥሯል፣ እንደገና ይሞክሩ።');}
+  closeModal();
+}
+function cancelEdit(){editId=null;clearForm();showPage('staff')}
+
+// ══════════════════════════════════════════
+//  RENDER STAFF
+// ══════════════════════════════════════════
+function getFiltered(){
+  const q=v('searchQ').toLowerCase();
+  const fd=v('filterDept');
+  const fj=v('filterJob');
+  return staff.filter(s=>{
+    const ms=!q||s.name.toLowerCase().includes(q)||(s.pension||'').toLowerCase().includes(q);
+    const md=!fd||s.dept===fd;
+    const mj=!fj||s.jobType===fj;
+    return ms&&md&&mj;
+  });
+}
+
+function renderStaff(){
+  const isAdmin=currentUser&&currentUser.role==='admin';
+  const list=getFiltered();
+  el('staffCount').textContent=list.length+' / '+staff.length+' ሰራተኞች';
+  el('staffBody').innerHTML=!list.length
+    ?'<tr><td colspan="12" style="text-align:center;padding:24px;color:var(--muted)">ምንም ሰራተኛ አልተገኘም።</td></tr>'
+    :list.map((s,i)=>{
+      const cls=leaveColor(s.remainingLeave,s.totalLeave);
+      return`<tr>
+        <td>${i+1}</td>
+        <td style="font-family:monospace;color:#a78bfa">${esc(s.pension||'—')}</td>
+        <td><strong>${esc(s.name)}</strong></td>
+        <td style="color:${s.gender==='ወንድ'?'#60a5fa':'#f472b6'}">${s.gender}</td>
+        <td style="font-size:11px">${esc(s.dept)}</td>
+        <td>${esc(s.hireYear)}</td>
+        <td><span class="chip chip-blue">${esc(s.jobType||'ቋሚ')}</span></td>
+        <td style="font-family:monospace">${s.totalLeave}</td>
+        <td style="font-family:monospace;color:#fbbf24">${s.usedLeave}</td>
+        <td style="font-family:monospace" class="${cls}">${s.remainingLeave}</td>
+        <td style="font-family:monospace;color:#f472b6">${s.maternity||0}</td>
+        <td style="font-family:monospace;color:#f87171">${s.sick||0}</td>
+        <td class="no-print"><div style="display:flex;gap:5px">
+          ${isAdmin?`<button class="btn btn-info btn-sm" onclick="editStaff('${s.id}')">✏</button>`:''}
+          ${isAdmin?`<button class="btn btn-danger btn-sm" onclick="askDelete('${s.id}')">🗑</button>`:''}
+          ${!isAdmin?'<span class="muted" style="font-size:11px">— ማየት ብቻ —</span>':''}
+        </div></td>
+      </tr>`;
+    }).join('');
+}
+
+// ══════════════════════════════════════════
+//  DASHBOARD
+// ══════════════════════════════════════════
+function renderDashboard(){
+  const total=staff.length;
+  const male=staff.filter(s=>s.gender==='ወንድ').length;
+  const female=staff.filter(s=>s.gender==='ሴት').length;
+  const perm=staff.filter(s=>s.jobType==='ቋሚ').length;
+  const totalLeave=staff.reduce((a,s)=>a+(s.totalLeave||0),0);
+  const usedLeave=staff.reduce((a,s)=>a+(s.usedLeave||0),0);
+
+  el('statsGrid').innerHTML=[
+    {n:total,  l:'ጠቅላላ ሰራተኞች',    c:'#4ade80'},
+    {n:male,   l:'ወንድ ሰራተኞች',      c:'#60a5fa'},
+    {n:female, l:'ሴት ሰራተኞች',       c:'#f472b6'},
+    {n:perm,   l:'ቋሚ ሰራተኞች',       c:'#a78bfa'},
+    {n:totalLeave,l:'ጠቅ. የፈቃድ ቀናት', c:'#fbbf24'},
+    {n:usedLeave, l:'የተጠቀሙ ቀናት',    c:'#f87171'},
+  ].map(s=>`<div class="stat-card">
+    <div class="stat-num" style="color:${s.c}">${s.n}</div>
+    <div class="stat-lbl">${s.l}</div>
+  </div>`).join('');
+
+  // dept breakdown
+  const dc={};staff.forEach(s=>{dc[s.dept]=(dc[s.dept]||0)+1});
+  const tops=Object.entries(dc).sort((a,b)=>b[1]-a[1]);
+  el('deptStats').innerHTML=!tops.length?'<p class="muted" style="font-size:12px">ምንም ሰራተኛ የለም።</p>':
+    tops.map(([d,c])=>`<div class="bar-wrap">
+      <div class="bar-label"><span>${d}</span><span><strong>${c}</strong> ሰራተኞች</span></div>
+      <div class="bar-bg"><div class="bar-fill" style="width:${total?Math.round(c/total*100):0}%;background:var(--accent2)"></div></div>
+    </div>`).join('');
+
+  // leave usage
+  const lu=staff.map(s=>({name:s.name,used:s.usedLeave||0,total:s.totalLeave||0}))
+    .sort((a,b)=>b.used-a.used).slice(0,5);
+  el('leaveStats').innerHTML=!lu.length?'<p class="muted" style="font-size:12px">ምንም ሰራተኛ የለም።</p>':
+    lu.map(s=>`<div class="bar-wrap">
+      <div class="bar-label"><span>${esc(s.name)}</span><span>${s.used}/${s.total} ቀን</span></div>
+      <div class="bar-bg"><div class="bar-fill" style="width:${s.total?Math.round(s.used/s.total*100):0}%;background:#f87171"></div></div>
+    </div>`).join('');
+
+  // low leave warning
+  const low=staff.filter(s=>s.totalLeave>0&&s.remainingLeave/s.totalLeave<=0.1);
+  el('lowLeaveList').innerHTML=!low.length
+    ?'<p style="color:#4ade80;font-size:13px">✅ ሁሉም ሰራተኞች በቂ ፈቃድ አላቸው።</p>'
+    :`<div class="tbl-wrap"><table><thead><tr><th>ሙሉ ስም</th><th>ጽ/ቤት</th><th>የቀረ ፈቃድ</th><th>ጠቅ. ፈቃድ</th></tr></thead>
+    <tbody>${low.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.dept)}</td>
+      <td class="leave-low">${s.remainingLeave}</td><td>${s.totalLeave}</td></tr>`).join('')}
+    </tbody></table></div>`;
+}
+
+// ══════════════════════════════════════════
+//  LEAVE MANAGEMENT
+// ══════════════════════════════════════════
+function populateLeaveSelect(){
+  el('leaveStaffId').innerHTML='<option value="">— ሰራተኛ ምረጥ —</option>'+
+    staff.map(s=>`<option value="${s.id}">${esc(s.name)} — ${esc(s.dept)}</option>`).join('');
+}
+
+function loadLeaveInfo(){
+  const id=v('leaveStaffId');
+  const s=staff.find(x=>x.id===id);
+  if(!s){el('leaveInfoBox').style.display='none';return;}
+  el('leaveInfoBox').style.display='block';
+  el('leaveInfoBox').innerHTML=`
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">
+      <div><div class="muted" style="font-size:11px">ጠቅ. ፈቃድ</div><div style="font-size:18px;font-weight:700;color:#4ade80">${s.totalLeave}</div></div>
+      <div><div class="muted" style="font-size:11px">የተጠቀሙ</div><div style="font-size:18px;font-weight:700;color:#fbbf24">${s.usedLeave}</div></div>
+      <div><div class="muted" style="font-size:11px">የቀረ</div><div style="font-size:18px;font-weight:700;color:${s.remainingLeave<=3?'#f87171':'#60a5fa'}">${s.remainingLeave}</div></div>
+      <div><div class="muted" style="font-size:11px">ወሊድ ፈቃድ</div><div style="font-size:18px;font-weight:700;color:#f472b6">${s.maternity||0}</div></div>
+      <div><div class="muted" style="font-size:11px">ህመም ፈቃድ</div><div style="font-size:18px;font-weight:700;color:#f87171">${s.sick||0}</div></div>
+    </div>`;
+}
+
+async function applyLeave(){
+  const id=v('leaveStaffId');
+  const days=parseInt(v('leaveDays'))||0;
+  const type=v('leaveType');
+  const action=v('leaveAction');
+  const reason=v('leaveReason');
+  if(!id||!days){alert('ሰራተኛ ምረጥ እና ቀናት ጻፍ።');return;}
+  const s=staff.find(x=>x.id===id);
+  if(!s)return;
+
+  const updates={};
+  if(type==='annual'){
+    if(action==='use'){
+      if(days>s.remainingLeave){alert('የቀረው ፈቃድ ('+s.remainingLeave+' ቀን) ብቻ ይቀራል!');return;}
+      updates.usedLeave=(s.usedLeave||0)+days;
+      updates.remainingLeave=Math.max(0,s.remainingLeave-days);
+    } else {
+      updates.usedLeave=Math.max(0,(s.usedLeave||0)-days);
+      updates.remainingLeave=(s.remainingLeave||0)+days;
+    }
+  } else if(type==='maternity'){
+    updates.maternity=Math.max(0,(s.maternity||0)+(action==='use'?days:-days));
+  } else {
+    updates.sick=Math.max(0,(s.sick||0)+(action==='use'?days:-days));
+  }
+
+  try{
+    await apiSend('/api/staff/'+id,'PATCH',updates);
+    await apiSend('/api/leave','POST',{
+      staffId:id,staffName:s.name,
+      type,action,days,reason,
+      date:new Date().toLocaleDateString('am-ET'),
+      by:currentUser.username,
+    });
+    await refreshStaff();
+    await refreshLeaveLog();
+  }catch(err){alert('ስህተት ተፈጥሯል፣ እንደገና ይሞክሩ።');console.error(err);return;}
+
+  clearLeaveForm();
+  alert('✅ ተሳክቷል!');
+}
+
+function clearLeaveForm(){
+  el('leaveStaffId').value='';el('leaveDays').value='';el('leaveReason').value='';
+  el('leaveInfoBox').style.display='none';
+}
+
+function renderLeaveLog(){
+  const typeLabel={annual:'የዓመት ፈቃድ',maternity:'ወሊድ ፈቃድ',sick:'ህመም ፈቃድ'};
+  el('leaveLogBody').innerHTML=!leaveLog.length
+    ?'<tr><td colspan="6" style="text-align:center;padding:20px;color:var(--muted)">ምንም ታሪክ የለም።</td></tr>'
+    :leaveLog.map(l=>`<tr>
+      <td style="font-size:11px;font-family:monospace">${l.date}</td>
+      <td>${esc(l.staffName)}</td>
+      <td>${typeLabel[l.type]||l.type}</td>
+      <td><span class="chip ${l.action==='use'?'chip-danger':'chip-ok'}">${l.action==='use'?'ቀንሷል':'ጨምሯል'}</span></td>
+      <td style="font-family:monospace;font-weight:700">${l.days}</td>
+      <td style="font-size:11px">${esc(l.reason||'—')}</td>
+    </tr>`).join('');
+}
+
+// ══════════════════════════════════════════
+//  REPORTS
+// ══════════════════════════════════════════
+function setRptType(t){
+  rptType=t;
+  el('rBtnDept').className='btn btn-'+(t==='dept'?'info':'secondary')+' btn-sm';
+  el('rBtnPerson').className='btn btn-'+(t==='person'?'info':'secondary')+' btn-sm';
+  renderReports();
+}
+
+function populateRptPersonSelect(){
+  el('rptPersonFilter').innerHTML='<option value="">— ሰራተኛ ምረጥ —</option>'+
+    staff.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');
+}
+
+function renderReports(){
+  const deptFilter=v('rptDeptFilter');
+  const personId=v('rptPersonFilter');
+  let html='';
+
+  if(rptType==='dept'){
+    const depts=deptFilter?[deptFilter]:[...new Set(staff.map(s=>s.dept))];
+    depts.forEach(dept=>{
+      const members=staff.filter(s=>s.dept===dept);
+      if(!members.length)return;
+      const tLeave=members.reduce((a,s)=>a+(s.totalLeave||0),0);
+      const uLeave=members.reduce((a,s)=>a+(s.usedLeave||0),0);
+      const rLeave=members.reduce((a,s)=>a+(s.remainingLeave||0),0);
+      html+=`<div class="card">
+        <div class="card-title">🏢 ${esc(dept)}</div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:14px">
+          <div class="stat-card" style="min-width:120px"><div class="stat-num" style="color:#4ade80;font-size:22px">${members.length}</div><div class="stat-lbl">ሰራተኞች</div></div>
+          <div class="stat-card" style="min-width:120px"><div class="stat-num" style="color:#fbbf24;font-size:22px">${tLeave}</div><div class="stat-lbl">ጠቅ. ፈቃድ</div></div>
+          <div class="stat-card" style="min-width:120px"><div class="stat-num" style="color:#f87171;font-size:22px">${uLeave}</div><div class="stat-lbl">የተጠቀሙ</div></div>
+          <div class="stat-card" style="min-width:120px"><div class="stat-num" style="color:#60a5fa;font-size:22px">${rLeave}</div><div class="stat-lbl">የቀረ</div></div>
+        </div>
+        <div class="tbl-wrap">
+          <table><thead><tr>
+            <th>ተ.ቁ</th><th>የጡሪታ ቁጥር</th><th>ሙሉ ስም</th><th>ጾታ</th><th>የተቀጠረበት</th><th>ዓይነት</th>
+            <th>ጠቅ.ፈቃድ</th><th>የተጠቀሙ</th><th>የቀረ</th><th>ወሊድ</th><th>ህመም</th>
+          </tr></thead>
+          <tbody>${members.map((s,i)=>`<tr>
+            <td>${i+1}</td><td style='font-family:monospace;color:#a78bfa'>${esc(s.pension||'—')}</td><td>${esc(s.name)}</td>
+            <td style="color:${s.gender==='ወንድ'?'#60a5fa':'#f472b6'}">${s.gender}</td>
+            <td>${s.hireYear}</td>
+            <td><span class="chip chip-blue">${s.jobType||'ቋሚ'}</span></td>
+            <td style="font-family:monospace">${s.totalLeave}</td>
+            <td style="font-family:monospace;color:#fbbf24">${s.usedLeave}</td>
+            <td style="font-family:monospace" class="${leaveColor(s.remainingLeave,s.totalLeave)}">${s.remainingLeave}</td>
+            <td style="color:#f472b6">${s.maternity||0}</td>
+            <td style="color:#f87171">${s.sick||0}</td>
+          </tr>`).join('')}</tbody>
+          </table>
+        </div>
+      </div>`;
+    });
+    if(!html)html='<div class="card"><p class="muted" style="font-size:13px">ምንም ሰራተኛ አልተገኘም።</p></div>';
+  } else {
+    const s=personId?staff.find(x=>x.id===personId):null;
+    if(!s){
+      html='<div class="card"><p class="muted" style="font-size:13px">ሰራተኛ ምረጥ።</p></div>';
+    } else {
+      const logs=leaveLog.filter(l=>l.staffId===s.id);
+      html=`<div class="card">
+        <div class="card-title">👤 ${esc(s.name)} — የፈቃድ ሪፖርት</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:16px">
+          ${[
+            {l:'የጡሪታ ቁጥር',v:s.pension||'—',c:'#a78bfa'},
+            {l:'ጽ/ቤት',v:s.dept,c:'#e2e8f0'},
+            {l:'ጾታ',v:s.gender,c:s.gender==='ወንድ'?'#60a5fa':'#f472b6'},
+            {l:'የተቀጠረበት',v:s.hireYear,c:'#a78bfa'},
+            {l:'ዓይነት',v:s.jobType||'ቋሚ',c:'#60a5fa'},
+            {l:'ጠቅ. ፈቃድ',v:s.totalLeave,c:'#4ade80'},
+            {l:'የዞረ ፈቃድ',v:(s.carryType?s.carryType+' ዓ.ም — ':'')+s.carryDays+' ቀን',c:'#fbbf24'},
+            {l:'የዓመት ፈቃድ',v:s.annualLeave,c:'#4ade80'},
+            {l:'የተጠቀሙ',v:s.usedLeave,c:'#f87171'},
+            {l:'የቀረ',v:s.remainingLeave,c:s.remainingLeave<=3?'#f87171':'#60a5fa'},
+            {l:'ወሊድ ፈቃድ',v:s.maternity||0,c:'#f472b6'},
+            {l:'ህመም ፈቃድ',v:s.sick||0,c:'#f87171'},
+          ].map(x=>`<div class="stat-card"><div class="stat-num" style="color:${x.c};font-size:18px">${x.v}</div><div class="stat-lbl">${x.l}</div></div>`).join('')}
+        </div>
+        ${s.note?`<div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:12px;font-size:13px;margin-bottom:14px"><strong>ማስታወሻ:</strong> ${esc(s.note)}</div>`:''}
+        <div class="card-title" style="margin-top:8px">📋 የፈቃድ ታሪክ</div>
+        <div class="tbl-wrap"><table><thead><tr>
+          <th>ቀን</th><th>ፈቃድ ዓይነት</th><th>ዕርምጃ</th><th>ቀናት</th><th>ምክንያት</th><th>የሞላ</th>
+        </tr></thead><tbody>
+        ${!logs.length?'<tr><td colspan="6" style="text-align:center;padding:16px;color:var(--muted)">ምንም ታሪክ የለም።</td></tr>':
+          logs.map(l=>`<tr>
+            <td style="font-family:monospace;font-size:11px">${l.date}</td>
+            <td>${{annual:'የዓመት ፈቃድ',maternity:'ወሊድ ፈቃድ',sick:'ህመም ፈቃድ'}[l.type]}</td>
+            <td><span class="chip ${l.action==='use'?'chip-danger':'chip-ok'}">${l.action==='use'?'ቀንሷል':'ጨምሯል'}</span></td>
+            <td style="font-family:monospace;font-weight:700">${l.days}</td>
+            <td>${esc(l.reason||'—')}</td>
+            <td style="font-size:11px;color:var(--muted)">${esc(l.by||'')}</td>
+          </tr>`).join('')}
+        </tbody></table></div>
+      </div>`;
+    }
+  }
+  el('rptContent').innerHTML=html;
+}
+
+// ══════════════════════════════════════════
+//  ACCOUNTS
+// ══════════════════════════════════════════
+async function addAccount(){
+  const fn=v('accName'),un=v('accUser'),pw=v('accPass'),role=el('accRole').value;
+  if(!fn||!un||!pw){el('accErr').textContent='ሁሉንም ይሙሉ።';return;}
+  if(accounts.find(a=>a.username===un)){el('accErr').textContent='ይህ username አለ።';return;}
+  try{
+    await apiSend('/api/accounts','POST',{username:un,password:pw,role,fullName:fn});
+    await refreshAccounts();
+  }catch(err){
+    el('accErr').textContent=err.message==='username exists'?'ይህ username አለ።':'ስህተት ተፈጥሯል፣ እንደገና ይሞክሩ።';
+    console.error(err);return;
+  }
+  el('accErr').textContent='';
+  ['accName','accUser','accPass'].forEach(i=>el(i).value='');
+}
+async function removeAccount(id){
+  if(id===currentUser.id){alert('የራስዎን አካዉንት ሊሰርዙ አይችሉም።');return;}
+  try{
+    await apiSend('/api/accounts/'+id,'DELETE');
+    await refreshAccounts();
+  }catch(err){console.error(err);alert('ስህተት ተፈጥሯል፣ እንደገና ይሞክሩ።');}
+}
+function renderAccounts(){
+  el('accBody').innerHTML=accounts.map(a=>`<tr>
+    <td>${esc(a.fullName)}</td>
+    <td style="font-family:monospace">${esc(a.username)}</td>
+    <td>${a.role==='admin'?'<span class="chip chip-ok">አስተዳዳሪ</span>':'<span class="chip chip-purple">ባለሙያ</span>'}</td>
+    <td>${a.id!==currentUser.id?`<button class="btn btn-danger btn-sm" onclick="removeAccount('${a.id}')">🗑</button>`:'—'}</td>
+  </tr>`).join('');
+}
+
+// ══════════════════════════════════════════
+//  CSV
+// ══════════════════════════════════════════
+function exportCSV(){
+  const hdr=['ተ.ቁ','የጡሪታ ቁጥር','ሙሉ ስም','ጾታ','ጽ/ቤት','የተቀጠረበት','ዓይነት','ጠቅ.ፈቃድ','የተጠቀሙ','የቀረ','ወሊድ','ህመም','ማስታወሻ'];
+  const rows=staff.map((s,i)=>[i+1,s.pension||'',s.name,s.gender,s.dept,s.hireYear,s.jobType||'ቋሚ',
+    s.totalLeave,s.usedLeave,s.remainingLeave,s.maternity||0,s.sick||0,s.note||'']);
+  const csv=[hdr,...rows].map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sinan_staff.csv';a.click();
+}
+
+function exportRptCSV(){
+  const s=staff.find(x=>x.id===v('rptPersonFilter'));
+  if(rptType==='person'&&s){
+    const hdr=['ቀን','ፈቃድ ዓይነት','ዕርምጃ','ቀናት','ምክንያት'];
+    const rows=leaveLog.filter(l=>l.staffId===s.id).map(l=>[l.date,l.type,l.action,l.days,l.reason||'']);
+    const csv=[hdr,...rows].map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+    const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='leave_'+s.name+'.csv';a.click();
+  } else {exportCSV();}
+}
+</script>
+</body>
+</html>
